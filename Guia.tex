@@ -1,0 +1,956 @@
+ % Preambulo inicio 
+
+\documentclass{article} %El tipo de documento
+%\usepackage[utf8]{inputenc} %Para el idioma
+\usepackage[spanish]{babel}
+%Para los margenes e interlineado:
+\usepackage[top=2.5cm, bottom= 2.5 cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{shapepar} %Para poner el texto en forma de corazón \heartpar
+\usepackage{lipsum}  %Para crear texto tonto
+\usepackage{comment} %Para comentarios grandes
+\usepackage{setspace} %Para el espaciado [espaciado]
+\usepackage{color} %Para cambiar el color 
+%\usepackage{xcolor} Para más colores
+\usepackage{soul} %Para subrayar el texto
+\usepackage{multicol} %Para las columnas
+\usepackage{enumitem} %Cambiar el tipo de enumeración
+\usepackage{graphicx} %Para poner imágenes
+\usepackage{float} %Para que los elementos flotantes se acomoden donde los pongamos
+\usepackage{fancybox} %Para poner cajas
+\usepackage[hidelinks]{hyperref} %Para poner referencias en los documentos y no aparezca el recuadro azul
+%\usepackage{fontspec}
+%\setmainfont{Sanserif} % Fuente principal del documento
+
+
+%paquetes de matemáticas 
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+%Para demostraciones, teoremas, etc., sin embargo, podemos definirlo en el entorno equation y de sección:
+
+%Sección 
+\newtheorem{defini1}{Definición}[section]
+%Para ecuaciones
+\newtheorem{defini2}{Definición}[equation]
+
+\newtheorem{teor}{Teorema}
+\newtheorem{coro}{Corolario}
+\newtheorem{defi}{Definicion}
+\newtheorem{lema}{Lema}
+\renewcommand\qedsymbol{$\blacksquare$}
+
+
+\setlength{\parindent}{0cm} %Para quitar la indentación
+
+\usepackage{twemojis} % Para viñeta con emoji
+
+% Para código
+\usepackage{listings} 
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+
+\lstdefinestyle{myPrologstyle}
+{
+    language=Prolog,
+    basicstyle = \ttfamily\footnotesize\color{black},
+    moredelim = [s][\color{codepurple}]{(}{)},
+    literate =
+        {:-}{{\textcolor{codepurple}{:-}}}2
+        {,}{{\textcolor{codepurple}{,}}}1
+        {.}{{\textcolor{codepurple}{.}}}1,
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},               
+    captionpos=b,                    
+    keepspaces=true, 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+% Para pseudocódigo
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+%Para header
+\usepackage{fancyhdr}
+
+% --------------- pHeader Info -----------------------
+\lhead{Facultad de Ciencias UNAM \hspace{0.5cm} }
+\rhead{Alexa Paola Ramírez Venegas}
+\pagestyle{fancyplain}
+
+% --------------- Doc -----------------------
+
+\begin{document}
+%Indice normal, tienen que estar las secciones y subsecciones numeradas
+\tableofcontents
+\newpage
+
+
+\section{Ejemplo de sección}
+\subsection{Ejemplo de subsección}
+\subsubsection{Ejemplo de subsubsección}
+
+\section{Espacios horizontales y verticales}
+
+En un lugar de la mancha de cuyo nombre no
+quiero acordarme, no ha mucho tiempo que
+vivía un hidalgo de los de lanza en astillero,
+adarga antigua, rocín flaco y galgo corredor.\\ %Primer forma de salto de línea
+
+
+En un lugar de la mancha de cuyo nombre no
+quiero acordarme, no ha mucho tiempo que
+vivía un hidalgo de los de lanza en astillero,
+adarga antigua, rocín flaco y galgo corredor.\newline %Segunda forma de salto de línea
+
+\vspace{5cm} %Espacio vertical, le cambiamos el espacio 
+%Nota: no tiene efecto al comienzo de una página, en tal circunstancia se puede usar el comando análogo \vspace*{Salto}
+
+En un lugar de la mancha de cuyo nombre no
+quiero acordarme, no ha mucho tiempo que
+vivía un hidalgo de los de lanza en astillero,
+adarga antigua, rocín flaco y galgo corredor.\\
+
+
+En un lugar de la mancha de cuyo \hspace{2.5cm} %Espacio vertical, le cambiamos el espacio 
+%Nota: no tiene efecto al comienzo de una página, en tal circunstancia se puede usar el comando análogo \hspace*{Salto} 
+nombre no quiero acordarme, no ha mucho tiempo que
+vivía un hidalgo de los de lanza en astillero,
+adarga antigua, rocín flaco y galgo corredor. 
+
+
+
+\begin{comment}
+---Espacios verticales de longitud predefinida:
+\bigskip
+\medskip
+\smallskip
+
+------Espacios horizontales predefinidos
+\,
+\enskip
+\quad
+\qquad
+
+----Cambiar espacio entre lineas (esto se pone en el preámbulo)
+\renewcommand*{\baselinestretch}{Número}
+
+Para el espaciado con la paquetería
+\singlespacing, \onehalfspacing y \doublespacing.
+
+\end{comment}
+
+
+
+
+
+
+
+
+\newpage %Poner nueva pagina 
+
+\section{Centrar texto y ponerlo en la izquierda o derecha}
+
+\begin{center}
+El ingenioso hidalgo\\
+D. Quijote de la Mancha\\[0.3cm] %Espaciado de .3 cm
+Miguel de Cervantes Saavedra
+\end{center}
+
+
+\begin{flushleft}
+Probando \\
+la forma de alinear \\
+por la izquierda
+\end{flushleft}
+
+\begin{flushright}
+Probando \\
+la forma de alinear \\
+por la derecha
+\end{flushright}
+
+Para textos pequeños:\\
+
+\leftline{Texto} 
+
+\centerline{Texto} 
+
+\rightline{Texto}
+
+
+\section{Caracteres especiales}
+ En \LaTeX existen 10 caracteres especiales que el sistema utiliza para distintos propósitos, a saber:
+
+\begin{enumerate}
+    \item Indicador de comando: \textbackslash
+    \item Delimitadores de grupos: \{ \}
+    \item Nombra los argumentos de un comando: \#
+    \item Separa columnas de una tabla \&
+    \item Se utiliza para introducir comentarios: En una línea del fichero fuente dada, todo lo
+que se encuentre a la derecha de éste signo es ignorado por el compilador y se entiende como
+comentario: \%
+    \item Se utilizan para introducir fórmulas matemáticas: \$
+    \item Se utilizan en fórmulas matemáticas: \_
+    \item << Texto >> 
+    \item `` Texto '' 
+    \item ` Texto '
+\end{enumerate}
+
+\section{Maneras de poner puntos suspensivos}
+
+Hay varias formas de poner puntos suspensivos:
+
+\begin{enumerate}
+    \item ...
+    \item \dots
+    \item \ldots 
+    \item 4\sptext{er}
+\end{enumerate}
+
+
+
+
+\section{Tipos de letra}
+Por defecto, \LaTeX \, utiliza los tipos Computer Modern Fonts, creados por D.E. Knuth para su utilización en TEX. Estos tipos agrupan tres familias diferentes: \ref{fig: Poster}
+
+Estos son con comandos para textos chiquitos
+\begin{enumerate}
+    \item Roman: \textrm{Texto} 
+    \item Sanserif:  \textsf{Texto}
+    \item Typewriter: \texttt{Texto}
+\end{enumerate}
+
+
+
+Estos son con comandos para textos grandes
+\begin{enumerate}
+    \item Roman: {\rmfamily Texto}
+    \item Sanserif:  {\sffamily Texto}
+    \item Typewriter: {\ttfamily Texto}
+    \item Esto es roman, {\sffamily esto es sanserif},
+{\ttfamily esto es typewriter}, y esto sigue siendo roman.
+\end{enumerate}
+
+Para cada familia tenemos cuatro posibles perfiles, \textup{recto} (opción por defecto, \textit{itálico}, \textsl{inclinado} \textsc{(slanted)}  y versal (letras mayúsculas pequeñas), cuyos comandos correspondientes
+son:
+
+\begin{enumerate}
+    \item \upshape {Texto}
+    \item \itshape {Texto}
+    \item \slshape {Texto}
+    \item \scshape {Texto}
+
+\end{enumerate}
+
+Finalmente, hay dos grosores (también llamados series) para cada tipo: el normal ó medio (opción por defecto) y el grueso ó negrita. Se activan con:
+\begin{itemize}
+
+\item \textmd{Texto} 
+\item \textbf{Texto}
+\item {\mdseries Texto}
+\item {\bfseries Texto}
+
+\end{itemize}
+
+Todas las características explicadas (familia, perfil y grosor) pueden combinarse (aunque puntualmente alguna opción mixta no esté disponible). Por ejemplo, {\bfseries\itshape produce letra negrita itálica.}\\
+
+Se puede resaltar texto con el comando \emph{Texto} (ó {\em Texto}, en modo extendido) lo cual pone en itálica el texto si el ambiente es normal, ó pone normal el texto si el ambiente es itálico.\\
+
+
+Tenemos a nuestra disposición los siguientes tamaños, los cuales son relativos a la fuente estándar del documento:
+
+\tiny{Texto}
+\scriptsize{Texto} 
+\footnotesize{Texto}
+\small{Texto}
+\normalsize{Texto}
+\large{Texto}
+\Large{Texto} 
+\LARGE{Texto}
+\huge{Texto} 
+\Huge{Texto}\\
+
+\normalsize
+El paquete color permite colorear un texto. Permite sólo usar unos pocos colores básicos (white, black, red, blue, yellow, green).
+
+Para cambiar el color, se usan los comandos:\\
+\textcolor{red}{Texto}
+\color{red}
+color \\
+rojo
+\color{black}
+color negro\\
+
+
+
+Cargando el paquete soul, podemos incorporar los siguientes efectos de resaltado de texto: sin embargo, para esto hace falta tener también cargado el paquete color: \\
+\begin{itemize}
+    \item \hl{Texto}
+    \item \ul{Texto}
+    \item \st{Texto}
+    \item \so{Texto}
+\end{itemize}
+
+\section{Texto a columnas y pies de página}
+
+En las clases de documento book y article se escribe por defecto a una columna. Si queremos escribir a dos columnas, podemos incluir la opción twocolumn en los argumentos optativos de la clase de documento:
+
+\begin{center}
+    \textbackslash documentclass[12pt, twocolumn]\{article\}
+\end{center}
+lo cual produce que, por defecto, todo el documento se imprima a dos columnas.\\
+
+También podemos cambiar, dentro del documento, de una a dos columnas y viceversa, con los comandos:
+
+\begin{center}
+    \textbackslash twocolumn y \textbackslash onecolumn
+\end{center}
+
+Sin embargo, el resultado no es muy satisfactorio, ya que, al cambiar de formato con ellos, se salta de página, sin dejar completa la anterior. Para mezclar estilos de forma más elegante se puede utilizar el paquete multicol. \footnote{Este es para poner pies de pagina explicando algo.}\\
+
+\begin{comment}
+Para poner las columnas
+\begin{multicols}{Numero}[Cabecera][Anchura]
+Texto
+\end{multicols}
+
+\columnsep  Separación entre columnas
+\columnseprule  Grosor de la línea que separa las columnas (por defecto, 0pt, es decir, invisible)
+\multicolsep Espacio libre que se deja antes y despues de iniciar el entorno multicols, y que lo separa del texto circundante.
+
+Finalmente, el comando \columnbreak dentro del entorno multicols inicia una nueva columna sin terminar la anterior.
+
+
+\end{comment}
+
+Ejemplo:\\
+
+\begin{multicols}{2}[Fragmento] 
+En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho tiempo que vivía un hidalgo de \columnbreak 
+
+los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor. Una olla de algo más vaca que carnero, salpicón las más noches duelos y quebrantos los sábados, lentejas los viernes, algún palomino de añadidura los domingos, consumían las tres partes.
+\end{multicols}
+
+
+
+\section{Listas}
+
+Listas no enumeradas:\\
+uno\\
+dos\\
+tres\\
+
+\begin{itemize}
+    \item Uno
+    \begin{itemize}
+        \item uno punto uno
+        \begin{itemize}
+            \item hola
+            \begin{itemize}
+                \item go
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+    \item Dos
+    \item Tres
+\end{itemize}
+
+Listas no enumeradas cambiadas:
+
+\begin{itemize}
+    \item[--] Guión
+    \item[$-$] Guión
+    \item[$\ast$] Asterisco
+\end{itemize}
+
+Listas enumeradas:
+
+\begin{enumerate}
+    \item hola
+    
+\end{enumerate}
+
+\begin{enumerate}
+    \item Uno
+    \item Dos
+    \item Tres
+\end{enumerate}
+
+Listas enumeradas con listas adentro:
+
+\begin{enumerate}
+    \item Uno
+    \begin{enumerate}
+        \item Dos
+        \item Tres
+        \item Cuatro
+    \end{enumerate}
+    \item Cinco
+    \item Seis 
+    \end{enumerate}
+
+Números romanos:
+
+\begin{enumerate}[label=(\roman*)]
+    \item Uno
+    \item Dos
+    \item Tres
+\end{enumerate}
+
+Números con paréntesis:
+
+\begin{enumerate}[label=\arabic*)]
+    \item Uno
+    \item Dos
+    \item Tres
+\end{enumerate}
+
+Alfabeto:
+
+\begin{enumerate}[label=\alph*)]
+    \item Uno
+    \item Dos
+    \item Tres
+\end{enumerate}
+
+Emoji:
+
+\begin{itemize}[label=\twemoji{star}]
+        \item \textsc{Estrella}
+\end{itemize}
+
+\begin{itemize}[label = \twemoji{open_book}]
+        \item \texttt{Libro}
+\end{itemize}
+
+\section{Imagenes}
+
+\begin{figure}[H]
+    \centering
+%    \includegraphics[width=5cm]{imagenes/iu.jpeg}
+    \caption{Uno de los pósteres de la película de star wars} % La descripción de la imagen (se le puede quitar)
+    \label{fig: Poster} %Para referenciar en el texto  (se le puede quitar)
+\end{figure}
+
+
+\section{Tablas}
+
+Sin líneas:\\
+
+\begin{tabular}{cccc}
+Columna 1 & Columna 2 & Columna 3 & columna 4 \\
+a & Fila 1 & a & \\
+a & Fila 2 & a &\\
+a & Fila 3 & a &\\
+\end{tabular}
+
+Con líneas:\\
+
+
+\begin{tabular}{||l|c|c | r||}
+\hline
+\hline
+C1 & C1 & C1 & a\\
+\hline
+a & Fila 1 & a & a\\
+\hline
+a & Fila 2 & a & a\\
+\hline
+a & Fila 3 & a & a \\
+\hline
+\hline
+\end{tabular}
+
+\bigskip
+\bigskip
+\bigskip
+\bigskip
+\bigskip
+
+Líneas y espacios sin ajuste de texto:\\
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+    \hline
+              &           &           \\
+    Columna 1 & Columna 2 & Columna 3 \\
+              &           &           \\
+    \hline 
+              &           &        \\
+    Fila 1    & Fila 1    & En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho tiempo que vivía un hidalgo de los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor. Una olla de algo más vaca que carnero, salpicón las más noches duelos y quebrantos los sábados, lentejas los viernes, algún palomino de añadidura los domingos, consumían las tres partes. \\
+    Fila 2    & Fila 2    & Fila 2 \\
+    Fila 3    & Fila 3    & Fila 3 \\
+              &           &        \\
+    \hline 
+\end{tabular}
+\end{center}
+
+
+Ajustar texto
+\begin{center}
+\begin{tabular}{|c|c|  p{3cm}  |}
+\hline
+Columna 1 & Columna 2 & Columna 3 \\
+\hline
+ c1 & Fila 1 & En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho tiempo que vivía un hidalgo de los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor. Una olla de algo más vaca que carnero, salpicón las más noches duelos y quebrantos los sábados, lentejas los viernes, algún palomino de añadidura los domingos, consumían las tres partes.   \\
+\hline
+& Fila 2 & \\
+\hline
+& Fila 3 & \\
+\hline
+\end{tabular}
+\end{center}
+
+Poner títulos y combinar celdas
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\multicolumn{4}{| c |}{Coches} \\ 
+\hline
+Fabricante & Modelo & Clase & Motor \\ 
+\hline
+BMW & Serie 3 & Berlina & Diésel \\
+\hline
+Peugeot & 508 & Berlina & Gasolina \\
+Chrysler & Voyager & Monovolumen & Gasolina \\
+Land Rover & Defender & Todoterreno & Gasolina \\ \hline
+\end{tabular}
+\end{center}
+
+
+\section{Índice}
+
+Nivel 1: Secciones
+
+Nivel 2: Subsecciones
+
+Nivel 3: Subsubsecciones
+
+Nivel 4: Párrafos
+
+Nivel 5: Subpárrafos\\
+
+Por defecto, LaTeX muestra en el índice de contenidos solo los títulos hasta un nivel 2, es decir, incluye las subsecciones pero no las subsubsecciones. Este parámetro puede ser modificado mediante el comando:\\
+\begin{center}
+   \textbackslash setcounter\{tocdepth\}\{X\} 
+\end{center}
+
+\section{Modificar márgenes, tamaño de papel y disposición del texto en el papel:} 
+
+En si en el preámbulo se pone este comando para cambiar los margenes y disposición del texto:  
+\begin{center}
+    \textbackslash usepackage[top=2.5cm, bottom=2.5cm, left=2cm, right=2cm]\{geometry\}
+\end{center}
+
+
+
+Sin embargo, podemos configurarlo de diferente maneras siguiendo las instrucciones que aparecen en el siguiente link:
+
+\begin{center}
+ \url{https://es.overleaf.com/learn/latex/Page_size_and_margins}   
+\end{center}
+
+
+
+\section{Entorno matemático}
+
+%No se respetan espacios
+$hola como estas$\\
+%Poner texto en entorno matematico
+$\text{hola como estas}$
+
+
+ \subsection{subíndices y superíndices}
+ 
+ 
+ \normalsize{$a^2 + b^2 = c^2$ y $x_1$}\\
+ $\log_{10}$ versus $\log_10$\\ %Con corchetes y sin corchetes
+ $x^{a^b}$ y $x_{a_b}$ y mezclados son $x^{a^b}_{a_b}$\\
+ $x^{a_1}$ y $x_{a^b}$\\
+ $x^2_1$ y $x_1^2$\\
+ 
+ 
+ $x^{a^{b^{c^d}}}$
+ 
+ \subsection{raíces cuadradas}
+ $\sqrt{x}$\\
+ $\sqrt{\sqrt{x}}$\\
+ $\sqrt{\sqrt[3]{\sqrt{x}}}$\\
+ 
+ 
+ $\sqrt[111]{x}$
+ 
+ 
+\subsection{Modo inline y display}
+
+hioodkjafksjd $ \frac{1}{2}    ax^2+bx+c = 0 $\\ %Se alinea al texto
+
+
+
+hioodkjafksjd $\displaystyle{\frac{1}{2}  ax^2+bx+c = 0} $ %No se alinea al texto
+ 
+\subsection{Diferentes maneras de poner las ecuaciones}
+
+$1$
+
+
+$$45$$
+\[1\]
+
+
+%Entorno equation con enumeración
+\begin{equation}
+    ax^2+bx+c = 0 
+\end{equation}
+
+
+%Entorno equation sin enumeración
+\begin{equation*}
+    ax^2+bx+c = 0 
+\end{equation*}
+
+\subsection{Fracciones}
+hioodkjafksjd $\frac{1}{2}$\\ 
+% Automático 
+
+hioodkjafksjd $\tfrac{1}{2}$ \\
+% Tamaño texto 
+
+$\dfrac{1}{2}$ \\
+% Tamaño display
+%Para la escritura continua de fracciones lo mejor es utilizar el comando \cfrac
+$\pi = \frac{4}{2 + \frac{1}{2 +\frac{3^{2}}{2 + \ddots}}}$
+
+$\pi = \cfrac{4}{2 + \cfrac{1}{2 +\cfrac{3^{2}}{2 + \ddots}}}$
+
+ \subsection{matrices}
+ 
+$$ \left( \begin{array}{ccc}
+   a  & bskaadk & casdasd \\
+   d  & fadsas & gzxdfdz \\
+\end{array} \right)$$
+
+$$\left( \begin{array}{ccc} 
+a & b & c \\
+d & e & f
+\end{array}\right)$$
+
+
+
+ $$\begin{pmatrix}
+ a & b & c & f \\
+ d & e& f & g   \\
+ g & h &i & g\\
+ a & h & h & h
+ \end{pmatrix}$$
+ 
+ 
+ 
+ $$ \left| \begin{array}{ccc}
+   a  & b & c \\
+   d  & f & g \\
+\end{array} \right| \hspace{2cm}  \left| \begin{array}{ccc}
+   a  & b & c \\
+   d  & f & g \\
+\end{array} \right|$$
+
+
+
+ $$\begin{vmatrix}
+ a&b&c\\
+ d&e&f\\
+ g&h&i\\
+ \end{vmatrix}$$
+ 
+ 
+ 
+ $$ \left|\left| \begin{array}{ccc}
+   a  & b & c \\
+   d  & f & g \\
+\end{array} \right|\right|$$
+
+
+$$\begin{Vmatrix}
+ a&b&c\\
+ d&e&f\\
+ g&h&i\\
+ \end{Vmatrix}$$
+ 
+ 
+ 
+ $$ \left\{ \begin{array}{ccc}
+   a  & b & c \\
+   d  & f & g \\
+\end{array} \right\}$$
+
+ $$\begin{Bmatrix}
+ a&b&c\\
+ d&e&f\\
+ g&h&i\\
+ \end{Bmatrix}$$
+ 
+ 
+ $$\left[\begin{array}{ccc}
+    a&b&c  \\
+    a&b&c 
+ \end{array}\right]$$
+ \vspace{2cm}
+ 
+ 
+ $$\begin{bmatrix}
+ a&b&c\\
+ d&e&f\\
+ g&h&i\\
+ \end{bmatrix}$$
+ 
+ 
+ \subsection{Función dada a trozos}
+ 
+
+ $$ f(x) = \left\{  \begin{array}{rcl}
+ \sin{(x)} & \text{si} & x \leq 0 \geq 3 \neq 6 \\
+        x  & \text{si} & x>0
+ \end{array}\right \}$$
+ 
+  $$ f(x) = \left\{  \begin{array}{rcl}
+ \sin{(x)} & \text{si} & x \leq 0 \geq 3 \neq 6 \\
+        x  & \text{si} & x>0
+ \end{array}\right.$$
+ 
+ 
+  $$ f(x) = \left.  \begin{array}{rcl}
+ \sin{(x)} & \text{si} & x \leq 0 \geq 3 \neq 6 \\
+        x  & \text{si} & x>0
+ \end{array}\right\} $$
+ 
+ \subsection{Ecuaciones}
+\ref{hola}
+ 
+ 
+ \begin{itemize}
+     \item Numeradas
+     \begin{equation}\label{hola}
+        ax^2+bx+c = 0 
+     \end{equation}
+
+
+     
+hace referencia a la ecuación \ref{hola} (la anterior)
+
+
+     \item No numeradas
+     \begin{equation*}
+         ax^2+bx+c = 0
+     \end{equation*}
+     
+     
+     \item Varias numeradas
+     
+     \begin{equation}
+         \begin{array}{ccc}
+         ax^2 + bx + c & = & 0  \\
+              ax + b & = & 0 
+         \end{array}
+     \end{equation}
+
+
+     
+ \end{itemize}
+ 
+ 
+\setcounter{equation}{0}
+
+
+\begin{align}
+    ax^2 + bx + c  &=  0  \\
+              ax + b  &=  0 
+\end{align}
+
+
+\begin{align*}
+    ax^2 + bx + c & =  0  \\
+              ax + b & =  0 
+\end{align*}
+
+
+
+ \subsubsection{Sumas}
+ El símbolo para la suma es $\sum$ \footnote[2]{RECORDEMOS USAR \emph{\textbackslash sum} y no \emph{\textbackslash Sigma}} y si la queremos más grande y con superindices y subindices es
+
+$$ \displaystyle{\sum_{i=1}^n} x_i $$
+ 
+ 
+ $$\sum_{i=7}^n  x^2  $$
+
+ 
+ \subsubsection{Producto}
+ El símbolo para el producto es $\prod$ y si la queremos más grande y con superindices y subindices es:
+ 
+ $$ \displaystyle{\prod_{i=1}^n} x_i$$
+ 
+ \subsubsection{Límites}
+ El símbolo para el límite es: $$\lim_{x \to x_0} f(x)$$
+ $$\limsup_{x \to x_0} f(x)$$
+ \subsubsection{Integrales}
+  El símbolo para la integral es $\int_0^{\infty}$ y si la queremos más grande y con superindices y subindices es:
+ 
+ $$ \displaystyle{\int_{0}^{\infty}} adsfas dx$$
+ $$ \displaystyle{\int_{\mathbb{R}}} dx$$
+ $$ \displaystyle{\int_{ab}\int_{\infty}}f(x)y$$
+ El símbolo par la integral de línea es $\oint$\\
+ 
+ \subsubsection{NOTA GENERAL}
+ Numeros naturales: $\mathbb{N}$\\
+ Numeros reales: $\mathbb{R}$\\
+ Numeros enteros: $\mathbb{Z}$\\
+ Numeros racionales: $\mathbb{Q}$\\
+ Numeros complejos: $\mathbb{C}$\\
+ 
+\subsubsection{DEFINICIONES, TEOREMAS DEMOSTRACIONES, ETC}
+
+
+\begin{defi}
+Este es un ejemplo de definición. $\leq$
+\end{defi}
+\begin{teor}
+Este es un ejemplo de teorema. 
+\end{teor}
+\begin{teor}[DE hola]
+Este es un ejemplo de teorema con nombre. 
+\end{teor}
+\begin{coro}
+Este es un ejemplo de corolario. 
+\end{coro}
+\begin{lema}
+Este es un ejemplo de lema.
+\end{lema}
+
+\begin{proof}
+\:
+
+hola
+\begin{itemize}
+    \item Este es el ejemplo de demostración. 
+\end{itemize}
+
+Este es el ejemplo de demostración. 
+\end{proof}
+
+\[y = ab^x \]
+
+\[y = Ae^{bx}\]
+
+\begin{align*}
+    y &= Ae^{bx}\\
+    \ln(y) &= \ln(Ae^{bx})\\
+    \ln(y) &= \ln(A) + \ln(e^bx)\\
+    \ln(y) &= \ln(A) + bx\\
+    Y &= A + bX 
+\end{align*}
+
+$\frac{1}{\sqrt{x^{2}+y^{2}}}+\frac{1}{\sqrt{\left(x-r\right)^{2}+y^{2}}}=\frac{V\cdot1.11\cdot10^{-10}}{Qq}$
+
+\section{Extra}
+
+\subsection{Texto en forma de corazón}
+\heartpar{En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho tiempo que vivía un hidalgo de los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor. Una olla de algo más vaca que carnero, salpicón las más noches duelos y quebrantos los sábados, lentejas los viernes, algún palomino de añadidura los domingos, consumían las tres partes. }
+
+\subsection{Código}
+\begin{lstlisting}[style=myPrologstyle, caption= Ocho reinas]
+%\begin{minted}{prolog}
+reinas(X) :- reticula(X), solucion(X).
+reticula([(1,X1),(2,X2),(3,X3),(4,X4),
+           (5,X5),(6,X6),(7,X7),(8,X8)]).
+solucion([]).
+solucion([(X,Y)|Otras]) :- solucion(Otras),
+                           miembro(Y,[1,2,3,4,5,6,7,8]),
+                           noataques((X,Y),Otras).
+
+miembro(X,[X|Y]).
+miembro(X,[Y|Ys]) :- miembro(X,Ys).
+noataques(_,[]).
+noataques((X,Y),[(X1,Y1)|Otras]) :- Y =\= Y1,
+                                    Y1-Y =\= X1-X,
+                                    Y1-Y =\= X-X1,
+                                    noataques((X,Y),Otras).
+
+%\end{minted}
+\end{lstlisting}
+
+\subsection{Pseudocódigo}
+\begin{algorithm}
+\caption{Conteo de invertidos usando Merge Sort}
+\begin{algorithmic}[1]
+\Procedure{CountInversions}{array}
+    \State \textbf{input:} array, \textit{un arreglo de enteros positivos}
+    \State \textbf{output:} \textit{número de parejas de índices invertidos}
+    \State temp $\gets$ \textbf{new array} \textit{de tamaño igual a array} \Comment{Arreglo temporal para fusionar}
+    \State \textbf{return} \Call{MergeSort}{array, temp, 0, length(array) - 1}
+\EndProcedure
+
+\Procedure{MergeSort}{array, temp, izq, der}
+    \State \textbf{input:} array, temp, izq, der
+    \State \textbf{output:} \textit{número de invertidos en el subarreglo array[izq:der]}
+    \If{der $>$ izq}
+        \State mitad $\gets$ \Call{floor}{(der + izq) / 2} \Comment{Calcula el punto medio}
+        \State count $\gets$ \Call{MergeSort}{array, temp, izq, mitad} \Comment{Cuenta invertidos en la mitad izquierda}
+        \State count $\gets$ count + \Call{MergeSort}{array, temp, mitad + 1, der} \Comment{Cuenta invertidos en la mitad derecha}
+        \State count $\gets$ count + \Call{Merge}{array, temp, izq, mitad + 1, der} \Comment{Cuenta y fusiona}
+    \Else
+        \State count $\gets$ 0
+    \EndIf
+    \State \textbf{return} count
+\EndProcedure
+
+\Procedure{Merge}{array, temp, izq, mitad, der}
+    \State \textbf{input:} array, temp, izq, mitad, der
+    \State \textbf{output:} \textit{número de invertidos y subarreglos fusionados}
+    \State i $\gets$ izq \Comment{Índice para la mitad izquierda}
+    \State j $\gets$ mitad \Comment{Índice para la mitad derecha}
+    \State k $\gets$ izq \Comment{Índice para el arreglo temporal}
+    \State count $\gets$ 0
+
+    \While{i $\leq$ mitad - 1 \textbf{and} j $\leq$ der}
+        \If{array[i] $\leq$ array[j]}
+            \State temp[k] $\gets$ array[i]
+            \State i $\gets$ i + 1
+        \Else
+            \State temp[k] $\gets$ array[j]
+            \State count $\gets$ count + (mitad - i) \Comment{Cuenta los invertidos}
+            \State j $\gets$ j + 1
+        \EndIf
+        \State k $\gets$ k + 1
+    \EndWhile
+
+    \While{i $\leq$ mitad - 1}
+        \State temp[k] $\gets$ array[i]
+        \State i $\gets$ i + 1
+        \State k $\gets$ k + 1
+    \EndWhile
+
+    \While{j $\leq$ der}
+        \State temp[k] $\gets$ array[j]
+        \State j $\gets$ j + 1
+        \State k $\gets$ k + 1
+    \EndWhile
+
+    \For{m = izq \textbf{to} der}
+        \State array[m] $\gets$ temp[m] \Comment{Copia de vuelta al arreglo original}
+    \EndFor
+
+    \State \textbf{return} count
+\EndProcedure
+
+\end{algorithmic}
+\end{algorithm}
+
+\end{document}
